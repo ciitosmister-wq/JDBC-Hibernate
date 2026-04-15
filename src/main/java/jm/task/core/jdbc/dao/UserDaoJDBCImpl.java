@@ -1,12 +1,10 @@
 package jm.task.core.jdbc.dao;
 
+import jm.task.core.jdbc.Main;
 import jm.task.core.jdbc.model.User;
 import jm.task.core.jdbc.util.Util;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,7 +18,7 @@ public class UserDaoJDBCImpl implements UserDao {
     public void createUsersTable() {
         try(PreparedStatement pStatement = Util.getConnection().prepareStatement(
                         "CREATE TABLE Users(" +
-                                "ID BIGSERIAL PRIMARY KEY NOT NULL," +
+                                "ID SERIAL PRIMARY KEY," +
                                 "Name VARCHAR(32) NOT NULL," +
                                 "Lastname VARCHAR(32) NOT NULL," +
                                 "age INTEGER NOT NULL);"
